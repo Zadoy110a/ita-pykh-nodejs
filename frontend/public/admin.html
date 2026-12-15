@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITA Management Console — โรงพยาบาลพยัคฆภูมิพิสัย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles/theme.css?v=15" />
+  <style>
+    body {
+      font-family: "Sarabun", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e4eeea 0%, #eaf1ef 55%, #e2ebe8 100%);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hospital-sidebar {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(52, 211, 153, 0.2) 0%, transparent 45%),
+        linear-gradient(168deg, #022c22 0%, #064e3b 46%, #047857 100%);
+    }
+    .saas-card {
+      background: #ffffff;
+      border: 1px solid rgba(6, 78, 59, 0.1);
+      box-shadow: 0 2px 4px rgba(2, 44, 34, 0.04), 0 10px 26px -12px rgba(6, 78, 59, 0.14);
+    }
+    .nav-item-active {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .nav-item-active svg {
+      color: #fde047;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 78, 59, 0.25); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex text-slate-800">
+
+  <!-- ========================================================================
+       LEFT HOSPITAL EMERALD SIDEBAR (Primary Brand Green + Gold Accent)
+       ======================================================================== -->
+  <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-40 w-64 hospital-sidebar text-emerald-50 border-r border-emerald-400/20 shadow-2xl flex flex-col transform -translate-x-full lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 transition-transform duration-200 shrink-0">
+    <!-- Brand -->
+    <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow shrink-0">
+          <img src="/ita-logo.svg" alt="ITA" class="h-8 w-auto" />
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm text-white truncate">ITA Console</div>
+          <div class="text-[11px] font-semibold text-amber-300 truncate">โรงพยาบาลพยัคฆภูมิพิสัย</div>
+        </div>
+      </a>
+      <button onclick="toggleAdminMenu(false)" class="lg:hidden text-emerald-200 hover:text-white px-1">✕</button>
+    </div>
+
+    <!-- Complete Reference Navigation Menu (Adapted to Hospital Emerald Theme) -->
+    <nav class="flex-1 px-3 py-3 space-y-1 text-[13px] overflow-y-auto">
+      <!-- Section 1: Public Disclosure -->
+      <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-emerald-200/70">ข้อมูลเปิดเผยสาธารณะ</div>
+
+      <a href="/" target="_blank"
+         class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span>หน้าแรก ITA</span>
+      </a>
+
+      <a href="/?focus=search" target="_blank"
+         class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <span>ค้นหาเอกสาร ITA</span>
+      </a>
+
+      <a id="sideManualLink" href="https://itas.moph.go.th/" target="_blank" rel="noreferrer"
+         class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>คู่มือประเมิน ITA</span>
+        </span>
+        <svg class="w-3.5 h-3.5 text-emerald-200/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+
+      <button onclick="openAdminGuide(true)"
+              class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition text-left">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        <span>คู่มือการใช้งานระบบ</span>
+      </button>
+
+      <!-- Section 2: Data Management -->
+      <div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-emerald-200/70">เมนูจัดการข้อมูล</div>
+
+      <button onclick="switchPanel('evidence')" id="btn-evidence"
+              class="nav-pill w-full flex items-center justify-between px-3 py-2 rounded-xl transition nav-item-active">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          <span>จัดการข้อมูลและไฟล์ ITA</span>
+        </span>
+        <span id="navBadgeCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200 border border-amber-300/30">-</span>
+      </button>
+
+      <button onclick="switchPanel('years')" id="btn-years"
+              class="nav-pill w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>จัดการปีงบประมาณ</span>
+      </button>
+
+      <button onclick="switchPanel('users')" id="btn-users"
+              class="nav-pill w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>จัดการผู้ใช้งาน</span>
+      </button>
+
+      <button onclick="switchPanel('master')" id="btn-master"
+              class="nav-pill w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+        <span>ข้อมูลพื้นฐานหน่วยงาน</span>
+      </button>
+
+      <button onclick="switchPanel('settings')" id="btn-settings"
+              class="nav-pill w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        <span>ตั้งค่าหน่วยงาน</span>
+      </button>
+
+      <button onclick="switchPanel('logs')" id="btn-logs"
+              class="nav-pill w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>ประวัติการใช้งาน</span>
+      </button>
+
+      <button onclick="switchPanel('security')" id="btn-security"
+              class="nav-pill w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span>Security</span>
+        </span>
+        <span id="navSecBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-400/25 text-rose-200 border border-rose-300/35">0</span>
+      </button>
+
+      <!-- Section 3: Agency Links -->
+      <div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-emerald-200/70">ลิงก์หน่วยงาน</div>
+
+      <a id="sideWebsiteLink" href="https://web.pykh.go.th/" target="_blank" rel="noreferrer"
+         class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition">
+        <span class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-4 h-4 text-emerald-300/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span class="truncate">เว็บไซต์ รพ.พยัคฆภูมิพิสัย</span>
+        </span>
+        <svg class="w-3.5 h-3.5 text-emerald-200/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </nav>
+
+    <!-- Clean Minimal Thai Date Footer Strip -->
+    <div class="px-4 py-3 border-t border-white/15 bg-black/15 flex items-center justify-between text-[11px] text-emerald-200/85">
+      <span id="thaiDateLabel" class="font-semibold">-</span>
+      <span id="sideOrgShort" class="truncate max-w-[120px] font-medium">รพ.พยัคฆภูมิพิสัย</span>
+    </div>
+  </aside>
+
+  <!-- Mobile Backdrop -->
+  <div id="adminBackdrop" onclick="toggleAdminMenu(false)" class="fixed inset-0 z-30 bg-slate-900/40 hidden lg:hidden"></div>
+
+  <!-- ========================================================================
+       MAIN EXECUTIVE WORKSPACE
+       ======================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Clean Pearl-Mint Sticky Header -->
+    <header class="sticky top-0 z-20 bg-[#f4f8f6]/95 backdrop-blur-md border-b border-emerald-200/70 px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleAdminMenu(true)" class="lg:hidden p-2 rounded-lg bg-emerald-800 text-white text-xs font-bold">เมนู</button>
+        <div>
+          <h1 id="panelTitle" class="text-base sm:text-lg font-extrabold text-emerald-950 leading-tight">
+            จัดการเอกสารหลักฐาน ITA
+          </h1>
+          <p id="adminUserLine" class="text-xs text-slate-500"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCreateModal()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-3d text-white text-xs font-bold">
+          <span>+ เพิ่มหลักฐานใหม่</span>
+        </button>
+
+        <!-- Top-Right Executive Profile Dropdown Pill -->
+        <div class="relative">
+          <button type="button" onclick="document.getElementById('profileMenu').classList.toggle('hidden')"
+                  class="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-2xl bg-white hover:bg-emerald-50/70 border border-emerald-200/80 shadow-2xs transition">
+            <div id="userInitial" class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-extrabold text-xs flex items-center justify-center shadow-xs shrink-0">A</div>
+            <div class="hidden sm:block text-left leading-tight max-w-[150px]">
+              <div id="adminFullName" class="text-xs font-extrabold text-emerald-950 truncate">Loading...</div>
+              <div id="adminRoleLabel" class="text-[10px] font-bold text-teal-700 truncate">-</div>
+            </div>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Floating Profile Menu -->
+          <div id="profileMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-2 space-y-1 z-50">
+            <a href="/" target="_blank"
+               class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>ดูหน้าเผยแพร่สาธารณะ ↗</span>
+            </a>
+            <button type="button" onclick="document.getElementById('profileMenu').classList.add('hidden'); switchPanel('settings');"
+                    class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition text-left">
+              <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>ตั้งค่าหน่วยงาน</span>
+            </button>
+            <div class="h-px bg-slate-100 my-1"></div>
+            <button type="button" onclick="logout()"
+                    class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-rose-700 hover:bg-rose-50 transition text-left">
+              <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+              <span>ออกจากระบบ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 py-6 space-y-6">
+
+      <!-- Toast Notification -->
+      <div id="toast" class="hidden rounded-xl px-4 py-3 text-xs font-bold"></div>
+
+      <!-- ====================================================================
+           PANEL 1: REDESIGNED EXECUTIVE EVIDENCE WORKSPACE
+           ==================================================================== -->
+      <section id="panel-evidence" class="space-y-5">
+        <!-- 4 Soft-Tinted Executive KPI Cards with 3D Vector Icon Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Card 1: Total (Clinical Sky-Blue) -->
+          <button onclick="setAdminStatus('all')"
+                  class="group relative overflow-hidden rounded-2xl p-4 text-left bg-gradient-to-br from-sky-50/90 via-white to-white border border-sky-200/80 shadow-[0_10px_26px_-14px_rgba(2,132,199,0.28)] hover:-translate-y-0.5 hover:border-sky-300 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-sky-900/70">รายการทั้งหมด (ปีที่เลือก)</div>
+                <div id="stTotal" class="text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">-</div>
+                <div class="text-[11px] font-semibold text-sky-700 mt-1">คลิกเพื่อแสดงทุกรายการ →</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 2: Published (Hospital Emerald) -->
+          <button onclick="setAdminStatus('published')"
+                  class="group relative overflow-hidden rounded-2xl p-4 text-left bg-gradient-to-br from-emerald-50/95 via-white to-white border border-emerald-200/80 shadow-[0_10px_26px_-14px_rgba(5,150,105,0.28)] hover:-translate-y-0.5 hover:border-emerald-400 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-emerald-900/75">เผยแพร่แล้ว</span>
+                  <span id="stPct" class="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full">0%</span>
+                </div>
+                <div id="stPublished" class="text-3xl font-extrabold text-emerald-700 mt-1 tracking-tight">-</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="h-2 bg-emerald-100/90 rounded-full mt-2.5 overflow-hidden">
+              <div id="stBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </button>
+
+          <!-- Card 3: Pending (Warm Amber-Orange) -->
+          <button onclick="setAdminStatus('pending')"
+                  class="group relative overflow-hidden rounded-2xl p-4 text-left bg-gradient-to-br from-amber-50/95 via-white to-white border border-amber-200/90 shadow-[0_10px_26px_-14px_rgba(217,119,6,0.28)] hover:-translate-y-0.5 hover:border-amber-400 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-amber-900/75">รอแนบเอกสาร</div>
+                <div id="stPending" class="text-3xl font-extrabold text-amber-600 mt-1 tracking-tight">-</div>
+                <div class="text-[11px] font-bold text-amber-700 mt-1">คลิกเพื่อกรองงานค้าง →</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/25 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 4: Downloads (Deep Clinical Teal) -->
+          <div class="relative overflow-hidden rounded-2xl p-4 bg-gradient-to-br from-teal-50/95 via-white to-white border border-teal-200/80 shadow-[0_10px_26px_-14px_rgba(13,148,136,0.26)]">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-teal-900/75">ยอดเปิดดูเอกสารสะสม</div>
+                <div id="stDownloads" class="text-3xl font-extrabold text-teal-700 mt-1 tracking-tight">-</div>
+                <div class="text-[11px] font-medium text-slate-500 mt-1">จากหน้าเผยแพร่สาธารณะ</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center shadow-md shadow-teal-500/25 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Executive Workspace Card (Toolbar + MOIT Quick Strip + Crisp Data Grid) -->
+        <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+          <!-- Modern Filter Toolbar -->
+          <div class="p-4 sm:p-5 border-b border-slate-100 bg-gradient-to-r from-[#f8fbfa] via-white to-[#f6f9fb] space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Fiscal Year Select -->
+                <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-2xs">
+                  <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <select id="fYear" class="text-xs font-extrabold text-slate-800 bg-transparent focus:outline-none pr-1"></select>
+                </div>
+
+                <!-- MOIT Dropdown -->
+                <select id="fMoit" onchange="renderEvidenceTable()"
+                        class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 bg-white shadow-2xs max-w-[230px] focus:outline-none focus:border-teal-500"></select>
+
+                <!-- Semantic Status Filter -->
+                <div class="inline-flex bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl text-xs font-bold">
+                  <button onclick="setAdminStatus('all')"       id="as-all"       class="px-3 py-1 rounded-lg bg-white text-slate-900 shadow-2xs">ทั้งหมด</button>
+                  <button onclick="setAdminStatus('published')" id="as-published" class="px-3 py-1 rounded-lg text-slate-500 hover:text-emerald-700">แนบแล้ว</button>
+                  <button onclick="setAdminStatus('pending')"   id="as-pending"   class="px-3 py-1 rounded-lg text-slate-500 hover:text-amber-700">รอเอกสาร</button>
+                </div>
+              </div>
+
+              <!-- Search Input with Icon + Result Pill -->
+              <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                <div class="relative flex-1 sm:w-64">
+                  <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  <input id="fSearch" oninput="renderEvidenceTable()" placeholder="ค้นหาหัวข้อเอกสาร..."
+                         class="w-full border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs bg-white shadow-2xs focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15" />
+                </div>
+                <span id="fCount" class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-extrabold whitespace-nowrap">0 รายการ</span>
+              </div>
+            </div>
+
+            <!-- Interactive Quick MOIT Filter Chips -->
+            <div id="adminMoitChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          </div>
+
+          <!-- Executive Steel-Teal Table Header + Crisp Rows -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gradient-to-r from-[#0f4c5c] via-[#0e5f6a] to-[#047857] text-white text-[11px] font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="px-5 py-3.5">หมวด MOIT / รายการเอกสารหลักฐาน</th>
+                  <th class="px-4 py-3.5 w-36">สถานะ</th>
+                  <th class="px-5 py-3.5 text-right w-56">จัดการเอกสาร</th>
+                </tr>
+              </thead>
+              <tbody id="evidenceBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 2: FISCAL YEARS
+           ==================================================================== -->
+      <section id="panel-years" class="hidden space-y-5">
+        <form id="yearForm" class="saas-card rounded-2xl p-5 flex flex-wrap items-center gap-3 max-w-lg">
+          <input id="newYearTh" required placeholder="ระบุปีงบประมาณ พ.ศ. (เช่น 2571)"
+                 class="flex-1 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl btn-3d-teal text-white text-xs font-bold">+ เพิ่มปีงบประมาณ</button>
+        </form>
+        <div id="yearsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 3: USERS & RBAC PERMISSION MATRIX (Adapted from Kamalasai ITA)
+           ==================================================================== -->
+      <section id="panel-users" class="hidden space-y-5">
+        <!-- Top Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">จัดการผู้ใช้งานและสิทธิ์การเข้าใช้งาน</h2>
+            <p class="text-xs text-slate-500">เพิ่ม แก้ไขบัญชีเจ้าหน้าที่ กำหนดกลุ่มผู้ใช้งาน และตั้งค่าสิทธิ์การเข้าถึงแต่ละเมนู</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchPanel('master')"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-3d-soft text-slate-700 text-xs font-bold">
+              <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+              <span>จัดการกลุ่มงาน / กลุ่มผู้ใช้ / ตำแหน่ง</span>
+            </button>
+            <button type="button" onclick="openUserModal()"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-3d text-white text-xs font-bold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+              <span>+ เพิ่มผู้ใช้งานใหม่</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 1: Full-Width Users Directory Table -->
+        <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+          <div class="px-5 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-emerald-950 font-extrabold text-sm">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>บัญชีผู้ใช้งานในระบบ (<span id="usersTotalCount">0</span> บัญชี)</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400">คลิกไอคอนดินสอเพื่อแก้ไขสิทธิ์หรือรีเซ็ตรหัสผ่าน</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gradient-to-r from-[#0f4c5c] via-[#0e5f6a] to-[#047857] text-white text-[11px] font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="px-5 py-3.5">ชื่อผู้ใช้งาน</th>
+                  <th class="px-4 py-3.5">ชื่อแสดงผล / ชื่อ-นามสกุล</th>
+                  <th class="px-4 py-3.5">กลุ่มงาน / หน่วยงาน</th>
+                  <th class="px-4 py-3.5 text-center">บทบาท (Role)</th>
+                  <th class="px-4 py-3.5">เข้าสู่ระบบล่าสุด</th>
+                  <th class="px-4 py-3.5 text-center">สถานะ</th>
+                  <th class="px-5 py-3.5 text-right w-24">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 2: Interactive RBAC Permission Matrix -->
+        <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+          <div class="px-5 py-4 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 font-extrabold text-sm text-emerald-950">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span>กำหนดสิทธิ์การใช้งานแยกตามกลุ่มผู้ใช้งาน</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">กลุ่มผู้ดูแลระบบสูงสุดสามารถใช้งานได้ทุกส่วนโดยอัตโนมัติ</p>
+            </div>
+            <button type="button" onclick="saveRbacMatrix()"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-3d-teal text-white text-xs font-bold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+              <span>บันทึกสิทธิ์การใช้งาน</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-[#edf5f2] text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider border-b border-emerald-200/70">
+                <tr>
+                  <th class="px-5 py-3">รายการสิทธิ์การใช้งาน</th>
+                  <th class="px-4 py-3 text-center w-36">ผู้ดูแลระบบสูงสุด</th>
+                  <th class="px-4 py-3 text-center w-36">คณะกรรมการ ITA</th>
+                  <th class="px-4 py-3 text-center w-36">ผู้รับผิดชอบกลุ่มงาน</th>
+                  <th class="px-4 py-3 text-center w-36">ผู้ตรวจสอบ / ผู้บริหาร</th>
+                </tr>
+              </thead>
+              <tbody id="rbacMatrixBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 4: MODERN EXECUTIVE AUDIT LOGS & ACTIVITY STREAM
+           ==================================================================== -->
+      <section id="panel-logs" class="hidden space-y-5">
+        <!-- 4 Live Activity Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-4 bg-gradient-to-br from-sky-50/90 via-white to-white border border-sky-200/80 shadow-xs flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-sky-900/70">บันทึกกิจกรรมทั้งหมด</div>
+              <div id="logStatTotal" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+              <div class="text-[10px] font-semibold text-slate-400">รายการล่าสุดในระบบ</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-gradient-to-br from-emerald-50/95 via-white to-white border border-emerald-200/80 shadow-xs flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-emerald-900/70">เอกสาร / หลักฐาน ITA</div>
+              <div id="logStatDocs" class="text-2xl font-extrabold text-emerald-700 mt-0.5">0</div>
+              <div class="text-[10px] font-semibold text-slate-400">เพิ่ม • แก้ไข • ลบหลักฐาน</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-gradient-to-br from-teal-50/95 via-white to-white border border-teal-200/80 shadow-xs flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-teal-900/70">ผู้ใช้งาน & สิทธิ์ RBAC</div>
+              <div id="logStatUsers" class="text-2xl font-extrabold text-teal-700 mt-0.5">0</div>
+              <div class="text-[10px] font-semibold text-slate-400">เข้าสู่ระบบ • จัดการบัญชี</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-gradient-to-br from-rose-50/90 via-white to-white border border-rose-200/80 shadow-xs flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-rose-900/70">Security & ตั้งค่าระบบ</div>
+              <div id="logStatSec" class="text-2xl font-extrabold text-rose-700 mt-0.5">0</div>
+              <div class="text-[10px] font-semibold text-slate-400">WAF • บล็อก IP • ตั้งค่า</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Activity Stream Card -->
+        <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+          <!-- Modern Filter & Export Toolbar -->
+          <div class="p-4 sm:p-5 border-b border-slate-100 bg-gradient-to-r from-[#f8fbfa] via-white to-[#f6f9fb] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative min-w-[220px]">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="logSearch" oninput="renderLogs()" placeholder="ค้นหาผู้ใช้งาน, กิจกรรม, รายละเอียด..."
+                       class="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs shadow-2xs focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div class="inline-flex bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl text-xs font-bold">
+                <button onclick="setLogCategory('all')"      id="lc-all"      class="px-3 py-1 rounded-lg bg-white text-slate-900 shadow-2xs">ทั้งหมด</button>
+                <button onclick="setLogCategory('docs')"     id="lc-docs"     class="px-3 py-1 rounded-lg text-slate-500 hover:text-emerald-700">เอกสาร</button>
+                <button onclick="setLogCategory('users')"    id="lc-users"    class="px-3 py-1 rounded-lg text-slate-500 hover:text-teal-700">ผู้ใช้</button>
+                <button onclick="setLogCategory('security')" id="lc-security" class="px-3 py-1 rounded-lg text-slate-500 hover:text-rose-700">ระบบ/Security</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="exportAuditLogsCsv()"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-3d-soft text-slate-700 text-xs font-bold">
+                <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>ส่งออก CSV</span>
+              </button>
+              <button onclick="loadBootstrap()"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-3d-teal text-white text-xs font-bold">
+                <span>รีเฟรช</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Crisp Activity Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-gradient-to-r from-[#0f4c5c] via-[#0e5f6a] to-[#047857] text-white text-[11px] font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="px-5 py-3.5 w-44">วันเวลา</th>
+                  <th class="px-4 py-3.5 w-48">ผู้ดำเนินการ</th>
+                  <th class="px-4 py-3.5 w-44">กิจกรรม (Action)</th>
+                  <th class="px-5 py-3.5">รายละเอียดการทำงาน</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 5: MASTER DATA (ข้อมูลพื้นฐานหน่วยงาน: กลุ่มงาน / ตำแหน่ง / สิทธิ์)
+           ==================================================================== -->
+      <section id="panel-master" class="hidden space-y-5">
+        <div class="inline-flex bg-white border border-slate-200 p-1 rounded-2xl shadow-2xs text-xs font-bold gap-1">
+          <button onclick="setMasterTab('departments')" id="mt-departments" class="px-4 py-2 rounded-xl bg-emerald-700 text-white transition">กลุ่มงาน / ฝ่าย</button>
+          <button onclick="setMasterTab('positions')"   id="mt-positions"   class="px-4 py-2 rounded-xl text-slate-600 hover:text-emerald-800 transition">ตำแหน่งงาน</button>
+          <button onclick="setMasterTab('roles')"       id="mt-roles"       class="px-4 py-2 rounded-xl text-slate-600 hover:text-emerald-800 transition">กลุ่มสิทธิ์ RBAC</button>
+        </div>
+
+        <!-- Tab 1: Departments -->
+        <div id="master-departments" class="space-y-4">
+          <form id="deptForm" class="saas-card rounded-2xl p-5 flex flex-wrap items-center gap-3">
+            <input id="dCode" placeholder="รหัสย่อ (เช่น ICT)" class="w-32 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs bg-slate-50 focus:bg-white uppercase" />
+            <input id="dName" required placeholder="ชื่อกลุ่มงาน / ฝ่าย (เช่น กลุ่มงานการเงินและบัญชี)" class="flex-1 min-w-[220px] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl btn-3d-teal text-white text-xs font-bold">+ เพิ่มกลุ่มงาน</button>
+          </form>
+          <div class="saas-card rounded-2xl overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-[#e8f2ee] text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider border-b border-emerald-200/70">
+                <tr><th class="px-5 py-3 w-28">รหัส</th><th class="px-4 py-3">ชื่อกลุ่มงาน / ฝ่าย</th><th class="px-5 py-3 text-right w-28">จัดการ</th></tr>
+              </thead>
+              <tbody id="deptsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Positions -->
+        <div id="master-positions" class="hidden space-y-4">
+          <form id="posForm" class="saas-card rounded-2xl p-5 flex flex-wrap items-center gap-3">
+            <input id="pName" required placeholder="ชื่อตำแหน่งงาน (เช่น นักวิชาการสาธารณสุข)" class="flex-1 min-w-[220px] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white" />
+            <input id="pLevel" placeholder="ระดับ (เช่น ชำนาญการ)" class="w-44 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs bg-slate-50 focus:bg-white" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl btn-3d-teal text-white text-xs font-bold">+ เพิ่มตำแหน่ง</button>
+          </form>
+          <div class="saas-card rounded-2xl overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-[#e8f2ee] text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider border-b border-emerald-200/70">
+                <tr><th class="px-5 py-3">ชื่อตำแหน่ง</th><th class="px-4 py-3 w-40">ระดับ</th><th class="px-5 py-3 text-right w-28">จัดการ</th></tr>
+              </thead>
+              <tbody id="posBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: RBAC Roles -->
+        <div id="master-roles" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 6: SECURITY WAF MONITOR (Adapted from detect_monitor.php)
+           ==================================================================== -->
+      <section id="panel-security" class="hidden space-y-5">
+        <!-- 4 Security KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="saas-card rounded-2xl p-4 border-t-4 border-t-emerald-600">
+            <div class="text-xs font-semibold text-slate-500">สถานะ Node.js WAF</div>
+            <div class="text-xl font-extrabold text-emerald-700 mt-1 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> ACTIVE
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">SQLi • XSS • Path Traversal</div>
+          </div>
+          <div class="saas-card rounded-2xl p-4 border-t-4 border-t-rose-600">
+            <div class="text-xs font-semibold text-slate-500">เหตุการณ์ตรวจจับทั้งหมด</div>
+            <div id="secEventsCount" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">บล็อกอัตโนมัติแบบเรียลไทม์</div>
+          </div>
+          <div class="saas-card rounded-2xl p-4 border-t-4 border-t-amber-500">
+            <div class="text-xs font-semibold text-slate-500">IP ที่ถูกบล็อกอยู่</div>
+            <div id="secBlockedCount" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">สามารถปลดบล็อกได้ทันที</div>
+          </div>
+          <div class="saas-card rounded-2xl p-4 border-t-4 border-t-sky-600 flex flex-col justify-between">
+            <div class="text-xs font-semibold text-slate-500">ทดสอบระบบป้องกัน</div>
+            <button onclick="simulateThreat()" class="mt-2 px-3 py-2 rounded-xl btn-3d-sky text-xs font-bold">
+              ทดสอบตรวจจับภัยคุกคาม
+            </button>
+          </div>
+        </div>
+
+        <!-- Block IP Form + Blocked IPs Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 saas-card rounded-2xl p-5 space-y-4">
+            <div class="border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-sm text-emerald-950">จัดการ IP ที่ถูกบล็อก (IP Blacklist)</h3>
+              <p class="text-[11px] text-slate-500">บล็อก IP ที่ต้องสงสัยไม่ให้เข้าถึง API ของระบบ ITA</p>
+            </div>
+            <form id="blockIpForm" class="space-y-2.5">
+              <div class="flex gap-2">
+                <input id="bIp" required placeholder="IP Address (เช่น 203.0.113.55)" class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white" />
+                <button type="submit" class="px-4 py-2 rounded-xl btn-3d-rose text-white text-xs font-bold shrink-0">บล็อก IP</button>
+              </div>
+              <input id="bReason" placeholder="เหตุผล (เช่น สแกนช่องโหว่ / Brute-Force)" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white" />
+            </form>
+            <div id="blockedIpList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+
+          <div class="lg:col-span-7 saas-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+              <div>
+                <h3 class="font-extrabold text-sm text-emerald-950">บันทึกการตรวจจับภัยคุกคาม (WAF Event Logs)</h3>
+                <p class="text-[11px] text-slate-500">ดักจับอัตโนมัติผ่าน Node.js DetectGuard Middleware</p>
+              </div>
+              <button onclick="clearSecurityLogs()" class="px-3 py-1.5 rounded-lg btn-3d-soft text-slate-600 text-[11px] font-bold">ล้างบันทึก</button>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-[#e8f2ee] text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider border-b border-emerald-200/70">
+                  <tr><th class="px-4 py-2.5">วันเวลา</th><th class="px-3 py-2.5">IP</th><th class="px-3 py-2.5">ภัยคุกคาม</th><th class="px-4 py-2.5">เป้าหมาย / Path</th></tr>
+                </thead>
+                <tbody id="secEventsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PANEL 7: EXECUTIVE ORGANIZATION & IDENTITY STUDIO (Next-Gen Settings)
+           ==================================================================== -->
+      <section id="panel-settings" class="hidden space-y-6">
+        <!-- 1. Branded Executive Identity Hero Banner + Live System Telemetry -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#022c22] via-[#065f46] to-[#0f766e] p-6 sm:p-7 text-white shadow-[0_24px_55px_-18px_rgba(2,44,34,0.45)]">
+          <div class="hero-shimmer"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-2xl shadow-lg shrink-0">
+                <img id="heroOrgLogo" src="/org-logo.svg" alt="Org" class="h-9 w-auto" />
+                <div class="w-px h-6 bg-slate-200"></div>
+                <img id="heroItaLogo" src="/ita-logo.svg" alt="ITA" class="h-9 w-auto" />
+              </div>
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Organization & Identity Studio</span>
+                </div>
+                <h2 id="livePreviewOrgName" class="text-xl sm:text-2xl font-extrabold text-white truncate mt-0.5">โรงพยาบาลพยัคฆภูมิพิสัย</h2>
+                <p id="livePreviewSub" class="text-xs text-emerald-100/85 truncate mt-0.5">ปรับเปลี่ยนอัตลักษณ์ ข้อมูลหน่วยงาน และลิงก์ระบบ ITA แบบเรียลไทม์</p>
+              </div>
+            </div>
+
+            <!-- 3 Frosted Glass Telemetry Pills + Public Portal Button -->
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[115px]">
+                <div class="text-[10px] font-bold text-emerald-200 uppercase">คลังไฟล์จริง</div>
+                <div id="setFileCount" class="text-lg font-extrabold text-white mt-0.5">0 ไฟล์</div>
+                <div id="setDbRefCount" class="text-[10px] text-emerald-100/75">อ้างอิง 0 รายการ</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[115px]">
+                <div class="text-[10px] font-bold text-emerald-200 uppercase">พื้นที่จัดเก็บ</div>
+                <div id="setStorageSize" class="text-lg font-extrabold text-white mt-0.5">0 KB</div>
+                <div class="text-[10px] text-emerald-100/75">Server Storage</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[120px]">
+                <div class="text-[10px] font-bold text-emerald-200 uppercase">สถานะระบบ</div>
+                <div class="text-lg font-extrabold text-emerald-300 mt-0.5">ปกติ</div>
+                <div id="setLastCheck" class="text-[10px] text-emerald-100/75">เรียลไทม์</div>
+              </div>
+              <a href="/" target="_blank"
+                 class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-950 text-xs font-extrabold shadow-md transition">
+                <span>ดูหน้าเว็บจริง ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Two-Column Executive Settings Studio -->
+        <form id="settingsForm" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left Column (8 cols): Organization Details + Public Portal Config -->
+          <div class="xl:col-span-8 space-y-5">
+            <!-- Card A: Core Agency Information -->
+            <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+              <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm text-emerald-950">ข้อมูลหลักหน่วยบริการ / โรงพยาบาล</h3>
+                  <p class="text-[11px] text-slate-500">แสดงผลบนแถบเมนู หน้าล็อกอิน และเอกสารส่งออก CSV</p>
+                </div>
+              </div>
+              <div class="p-6 bg-[#f8fbfa] grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">ชื่อหน่วยงาน / หน่วยบริการ <span class="text-rose-500">*</span></label>
+                  <input id="sOrgName" required oninput="syncSettingsPreview()"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">ชื่อย่อ (แสดงที่แถบเมนู)</label>
+                  <input id="sShortName"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">จังหวัด</label>
+                  <input id="sProvince" placeholder="จังหวัดมหาสารคาม"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500 transition" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">กลุ่มงาน / ฝ่ายผู้ดูแลระบบ</label>
+                  <input id="sOrgDept" placeholder="กลุ่มงานสุขภาพดิจิทัล"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500 transition" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Card B: Public Portal Copy & External Links -->
+            <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+              <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm text-emerald-950">ข้อความหน้าแรกและลิงก์เชื่อมต่อภายนอก</h3>
+                  <p class="text-[11px] text-slate-500">กำหนดหัวข้อหลัก คำอธิบาย และลิงก์คู่มือประเมิน ITA ของ สธ.</p>
+                </div>
+              </div>
+              <div class="p-6 bg-[#f8fbfa] space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">ข้อความหัวข้อหลักหน้าแรก</label>
+                  <input id="sSiteTitle"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">คำอธิบายย่อยใต้หัวข้อหน้าแรก</label>
+                  <input id="sSiteSubtitle" oninput="syncSettingsPreview()"
+                         class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500 transition" />
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">เว็บไซต์หลักของหน่วยงาน (URL)</label>
+                    <input id="sWebsiteUrl" placeholder="https://web.pykh.go.th/"
+                           class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-sky-500 transition" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">ลิงก์คู่มือประเมิน ITA ค่าเริ่มต้น (URL)</label>
+                    <input id="sManualUrl" placeholder="https://itas.moph.go.th/"
+                           class="w-full border border-slate-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-sky-500 transition" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (4 cols): Sticky Logo & Brand Identity Studio -->
+          <div class="xl:col-span-4 space-y-5 xl:sticky xl:top-20">
+            <div class="saas-card rounded-3xl overflow-hidden border border-slate-200/80">
+              <div class="px-5 py-4 border-b border-slate-100 bg-white flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm text-emerald-950">ตราสัญลักษณ์และโลโก้</h3>
+                  <p class="text-[11px] text-slate-500">รองรับ PNG / JPG / WEBP / SVG</p>
+                </div>
+              </div>
+
+              <div class="p-5 bg-[#f8fbfa] space-y-4">
+                <!-- Org Logo Upload -->
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-700">โลโก้หน่วยงาน</span>
+                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">สูงสุด 5 MB</span>
+                  </div>
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center p-2 shrink-0">
+                      <img id="previewOrgLogo" src="/org-logo.svg" alt="Org Logo" class="max-h-12 w-auto" />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <input id="sOrgLogoFile" type="file" accept="image/*,.svg" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 cursor-pointer" />
+                      <div class="text-[10px] text-slate-400 mt-1">เว้นว่างไว้หากใช้โลโก้ปัจจุบัน</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ITA Logo Upload -->
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-700">ตราสัญลักษณ์ ITA</span>
+                    <span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">Header & Login</span>
+                  </div>
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center p-2 shrink-0">
+                      <img id="previewItaLogo" src="/ita-logo.svg" alt="ITA Logo" class="max-h-12 w-auto" />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <input id="sItaLogoFile" type="file" accept="image/*,.svg" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-800 hover:file:bg-teal-100 cursor-pointer" />
+                      <div class="text-[10px] text-slate-400 mt-1">แสดงบริเวณส่วนหัวหน้าแรก</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Primary Save CTA -->
+                <button type="submit" class="w-full py-3 rounded-2xl btn-3d text-white text-sm font-extrabold tracking-wide flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>บันทึกการตั้งค่าทั้งหมด</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: REDESIGNED EXECUTIVE EVIDENCE CREATE / ATTACH MODAL
+       ======================================================================== -->
+  <div id="editModal" onclick="closeEditModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <form id="editForm" onclick="event.stopPropagation()" class="animate-card-enter bg-white rounded-3xl max-w-xl w-full shadow-[0_32px_80px_-20px_rgba(2,44,34,0.45)] border border-emerald-200/60 overflow-hidden">
+      <!-- Executive Emerald-to-Teal Header Strip -->
+      <div class="bg-gradient-to-r from-[#022c22] via-[#065f46] to-[#0f766e] px-6 py-5 text-white flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="modalHeading" class="font-extrabold text-base sm:text-lg leading-tight truncate">เพิ่มรายการหลักฐาน ITA ใหม่</h3>
+            <p id="modalSubtitle" class="text-xs text-emerald-100/85 mt-0.5 truncate">ระบุรายละเอียดหัวข้อและแนบไฟล์เอกสาร PDF หรือวางลิงก์เผยแพร่</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeEditModal()"
+                class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white flex items-center justify-center font-bold transition shrink-0">✕</button>
+      </div>
+
+      <!-- Spacious Form Body -->
+      <div class="p-6 bg-[#f7faf9] space-y-5 max-h-[75vh] overflow-y-auto">
+        <input type="hidden" id="editId" />
+
+        <!-- Step 1: MOIT Selector (Create Mode Only) -->
+        <div id="createMoitRow" class="hidden space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-extrabold text-emerald-950">
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[10px] flex items-center justify-center">1</span>
+            <span>เลือกหมวดตัวชี้วัด MOIT</span>
+          </label>
+          <select id="editMoitSelect"
+                  class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"></select>
+        </div>
+
+        <!-- Step 2: Topic Description -->
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-extrabold text-emerald-950">
+            <span class="w-5 h-5 rounded-full bg-teal-700 text-white text-[10px] flex items-center justify-center">✦</span>
+            <span>ชื่อหัวข้อหลักฐาน / รายละเอียดเอกสาร</span>
+          </label>
+          <textarea id="editTopic" rows="3" required placeholder="เช่น 1.1 บันทึกข้อความขออนุญาตเผยแพร่ข้อมูลต่อสาธารณะผ่านเว็บไซต์หน่วยงาน..."
+                    class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-2xl px-4 py-3 text-sm text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition leading-relaxed"></textarea>
+        </div>
+
+        <!-- Step 3: Interactive Drag & Drop File Dropzone -->
+        <div class="space-y-2">
+          <label class="flex items-center justify-between text-xs font-extrabold text-emerald-950">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <span>อัปโหลดไฟล์เอกสารหลักฐาน</span>
+            </span>
+            <span class="text-[10px] font-bold text-slate-400">รองรับ PDF • JPG • PNG (สูงสุด 15 MB)</span>
+          </label>
+
+          <label id="fileDropZone" for="editFile"
+                 class="group flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-emerald-300/90 bg-white hover:bg-emerald-50/50 hover:border-emerald-500 cursor-pointer transition text-center">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 group-hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </div>
+            <div id="fileDropText" class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-bold text-emerald-900">คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</div>
+              <div class="text-[11px] text-slate-500">เอกสารจะถูกเก็บไว้อย่างปลอดภัยในระบบเซิร์ฟเวอร์โรงพยาบาล</div>
+            </div>
+            <input id="editFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" class="hidden" onchange="updateFilePreview()" />
+          </label>
+        </div>
+
+        <!-- Clean Divider -->
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-200"></div>
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">หรือแนบลิงก์ภายนอก</span>
+          <div class="h-px flex-1 bg-slate-200"></div>
+        </div>
+
+        <!-- Step 4: External URL Input with Icon -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-extrabold text-slate-700">วางลิงก์ URL เอกสาร (Google Drive / เว็บไซต์โรงพยาบาล)</label>
+          <div class="relative">
+            <svg class="w-4 h-4 text-sky-600 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <input id="editLink" placeholder="https://web.pykh.go.th/..."
+                   class="w-full bg-white border border-slate-200 focus:border-sky-500 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-sky-500/15 transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Footer Action Bar -->
+      <div class="px-6 py-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          บันทึกแล้วเผยแพร่ขึ้นหน้าเว็บทันที
+        </span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl btn-3d-soft text-xs font-bold text-slate-700">ยกเลิก</button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl btn-3d text-white text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>บันทึกข้อมูล</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: ADMIN SYSTEM GUIDE (คู่มือการใช้งานระบบ)
+       ======================================================================== -->
+  <div id="adminGuideModal" onclick="openAdminGuide(false)" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-emerald-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-base text-emerald-950">คู่มือการใช้งานระบบจัดการ ITA</h3>
+        <button onclick="openAdminGuide(false)" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+        <li><strong>จัดการข้อมูลและไฟล์ ITA</strong> — เลือกปีงบประมาณ กรองรายการ <em>รอเอกสาร</em> แล้วกดปุ่มสีทอง <em>แนบไฟล์</em> เพื่ออัปโหลด PDF หรือวางลิงก์</li>
+        <li><strong>จัดการปีงบประมาณ</strong> — เปิดปีงบประมาณใหม่รองรับการประเมิน ITA ประจำปี</li>
+        <li><strong>ข้อมูลพื้นฐานหน่วยงาน</strong> — จัดการรายชื่อกลุ่มงาน/ฝ่าย ตำแหน่งงาน และสิทธิ์ผู้ใช้งาน RBAC 4 ระดับ</li>
+        <li><strong>Security WAF</strong> — ตรวจสอบการดักจับ SQLi/XSS/Path Traversal และจัดการบล็อก IP แบบเรียลไทม์</li>
+      </ol>
+      <div class="text-right pt-2">
+        <button onclick="openAdminGuide(false)" class="px-5 py-2 rounded-xl btn-3d-teal text-white text-xs font-bold">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CREATE / EDIT STAFF USER ACCOUNT
+       ======================================================================== -->
+  <div id="userModal" onclick="closeUserModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <form id="userForm" onclick="event.stopPropagation()" class="animate-card-enter bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-emerald-200/60 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#022c22] via-[#065f46] to-[#0f766e] px-6 py-4 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 id="userModalHeading" class="font-extrabold text-base">เพิ่มบัญชีผู้ใช้งานใหม่</h3>
+          <p class="text-xs text-emerald-100/85">กำหนดข้อมูลเจ้าหน้าที่ กลุ่มงาน และบทบาท RBAC</p>
+        </div>
+        <button type="button" onclick="closeUserModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="p-6 bg-[#f7faf9] space-y-3.5">
+        <input type="hidden" id="uEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ใช้งาน (Username)</label>
+            <input id="uUsername" required placeholder="เช่น nurse_ita" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน <span id="uPwHint" class="font-normal text-slate-400"></span></label>
+            <input id="uPassword" type="password" placeholder="อย่างน้อย 6 ตัวอักษร" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อแสดงผล / ชื่อ-นามสกุล</label>
+          <input id="uFullname" required placeholder="เช่น พว.สมหญิง รักสุขภาพ" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">กลุ่มงาน / หน่วยงาน</label>
+          <input id="uDept" placeholder="เช่น กลุ่มงานสุขภาพดิจิทัล" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">บทบาท (Role)</label>
+            <select id="uRole" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800">
+              <option value="department_uploader">ผู้รับผิดชอบกลุ่มงาน</option>
+              <option value="ita_committee">คณะกรรมการ ITA</option>
+              <option value="auditor_viewer">ผู้ตรวจสอบ / ผู้บริหาร</option>
+              <option value="super_admin">ผู้ดูแลระบบสูงสุด</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">สถานะบัญชี</label>
+            <select id="uStatus" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800">
+              <option value="active">ใช้งานปกติ</option>
+              <option value="disabled">ปิดใช้งาน</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-white border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" onclick="closeUserModal()" class="px-4 py-2 rounded-xl btn-3d-soft text-xs font-bold text-slate-700">ยกเลิก</button>
+        <button type="submit" class="px-5 py-2 rounded-xl btn-3d text-white text-xs font-bold">บันทึกผู้ใช้งาน</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/admin.js?v=21"></script>
+</body>
+</html>

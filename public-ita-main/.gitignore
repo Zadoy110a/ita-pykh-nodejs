@@ -1,0 +1,21 @@
+# Local database credentials & environment overrides
+core/config.local.php
+db_connect copy.php
+
+# Uploaded ITA documents & agency branding uploads (keep .htaccess rules)
+admin/files/*
+!admin/files/.htaccess
+assets/uploads/*
+!assets/uploads/.htaccess
+
+# Runtime logs & local database backups
+storage/logs/*.log
+database/db_ita_backup_*.sql
+
+# Local personal logo generator tool
+tools/logo-generator/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db

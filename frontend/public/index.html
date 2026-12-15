@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITA Public Portal — โรงพยาบาลพยัคฆภูมิพิสัย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/styles/theme.css?v=6" />
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- ========================================================================
+       1. ULTRA-CLEAN EXECUTIVE GLASS HEADER (Single Row • Zero Clutter)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#f6faf8]/95 backdrop-blur-xl border-b border-emerald-900/10 shadow-[0_6px_24px_-12px_rgba(2,44,34,0.14)]">
+    <!-- Signature 2px Emerald-to-Gold Hairline -->
+    <div class="h-[3px] w-full accent-gradient"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[82px] flex items-center justify-between gap-4">
+      <!-- Left: Clean Brand Identity (Prominent Dual Logo Pill) -->
+      <a href="/" class="flex items-center gap-3.5 shrink-0 group">
+        <div class="flex items-center gap-3 bg-white border border-emerald-200/90 px-3.5 py-2 rounded-2xl shadow-sm group-hover:border-emerald-400 transition">
+          <img src="/org-logo.svg" alt="Org" class="h-10 sm:h-11 w-auto" />
+          <div class="w-px h-7 bg-slate-200"></div>
+          <img src="/ita-logo.svg" alt="ITA" class="h-10 sm:h-11 w-auto" />
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span id="navOrgName" class="text-base sm:text-lg font-extrabold text-emerald-950 tracking-tight">
+              โรงพยาบาลพยัคฆภูมิพิสัย
+            </span>
+            <span class="hidden xl:inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-100/90 border border-amber-200/80 px-2 py-0.5 rounded-full">
+              สธ. • ITA
+            </span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-500 tracking-wide mt-0.5">
+            ระบบเปิดเผยข้อมูลสาธารณะเพื่อความโปร่งใส
+          </div>
+        </div>
+      </a>
+
+      <!-- Center: Razor-Sharp Minimal Navigation with Vector Icons -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/80 border border-slate-200/80 p-1 rounded-2xl shadow-2xs text-xs font-bold">
+        <button onclick="setView('explorer')" id="tab-explorer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white shadow-xs transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>ตัวชี้วัด MOIT</span>
+        </button>
+        <button onclick="setView('analytics')" id="tab-analytics"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-emerald-50/70 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>สรุปความคืบหน้า</span>
+        </button>
+        <a id="portalManualLink" href="https://itas.moph.go.th/" target="_blank" rel="noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-emerald-50/70 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <span>คู่มือประเมิน ITA</span>
+        </a>
+        <button onclick="openGuide(true)"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-emerald-50/70 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>คู่มือใช้งาน</span>
+        </button>
+      </nav>
+
+      <!-- Right: Clean Paired Actions (No Duplicate Buttons) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a id="exportCsvLink" href="/api/public/export?year=2570"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 hover:border-sky-300 text-sky-800 text-xs font-bold transition shadow-2xs">
+          <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>ส่งออก CSV</span>
+        </a>
+        <a href="/login"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-3d text-white text-xs font-bold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span>เข้าสู่ระบบเจ้าหน้าที่</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. NATURAL HOSPITAL PHOTO HERO (Zero Green Tint + Frosted Glass Cards)
+       ======================================================================== -->
+  <section class="relative overflow-hidden text-white bg-slate-900">
+    <!-- Pure Natural Hospital Building Photo (100% Untinted) -->
+    <img src="/images/hospital-building.jpg"
+         alt="โรงพยาบาลพยัคฆภูมิพิสัย"
+         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[center_45%]" />
+
+    <!-- Subtle Natural Neutral Darkening (15% only, zero green tint) -->
+    <div class="pointer-events-none absolute inset-0 bg-slate-950/15"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-9 sm:py-11 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+        <!-- Left Hero Copy inside Crisp Apple-Style Frosted Pearl Glass Card -->
+        <div class="lg:col-span-8 bg-white/90 backdrop-blur-xl border border-white rounded-3xl p-6 sm:p-7 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.32)] text-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full text-xs font-bold text-emerald-800">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Public Integrity & Transparency Portal
+            </span>
+            <div id="yearPills" class="inline-flex bg-slate-100 p-1 rounded-full border border-slate-200 gap-1"></div>
+          </div>
+
+          <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 leading-snug tracking-tight">
+            การประเมินคุณธรรมและความโปร่งใสในการดำเนินงาน
+          </h1>
+          <p id="heroSubtitle" class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+            ศูนย์รวมเอกสารหลักฐานและข้อมูลเปิดเผยสาธารณะตามตัวชี้วัด MOIT ประจำปีงบประมาณ
+          </p>
+
+          <!-- Compact Inline Hero Metrics (High Contrast on Pearl Glass) -->
+          <div class="flex flex-wrap gap-6 pt-3 border-t border-slate-200/80 text-xs sm:text-sm">
+            <div>
+              <div class="text-slate-500 text-[11px] font-bold">กลุ่มตัวชี้วัด</div>
+              <div id="mKpis" class="text-2xl font-extrabold text-slate-900">-</div>
+            </div>
+            <div class="w-px bg-slate-200"></div>
+            <div>
+              <div class="text-slate-500 text-[11px] font-bold">หัวข้อ MOIT</div>
+              <div id="mMoits" class="text-2xl font-extrabold text-slate-900">-</div>
+            </div>
+            <div class="w-px bg-slate-200"></div>
+            <div>
+              <div class="text-slate-500 text-[11px] font-bold">เผยแพร่แล้ว / ทั้งหมด</div>
+              <div id="mPublished" class="text-2xl font-extrabold text-emerald-700">-</div>
+            </div>
+            <div class="w-px bg-slate-200"></div>
+            <div>
+              <div class="text-slate-500 text-[11px] font-bold">ยอดเปิดดูเอกสาร</div>
+              <div id="mDownloads" class="text-2xl font-extrabold text-teal-700">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Floating Circular Donut Progress Ring Card (Matching Frosted Pearl Glass) -->
+        <div class="lg:col-span-4 flex justify-start lg:justify-end">
+          <div class="animate-float-3d bg-white/90 backdrop-blur-xl border border-white rounded-3xl p-6 flex items-center gap-5 shadow-[0_24px_55px_-14px_rgba(15,23,42,0.35)] text-slate-800 w-full sm:w-auto">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="10" />
+                <circle id="ringProgress" cx="50" cy="50" r="40" fill="none" stroke="url(#itaGrad)" stroke-width="10"
+                        stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"
+                        class="transition-all duration-700" />
+                <defs>
+                  <linearGradient id="itaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#059669" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="mPct" class="text-xl font-extrabold text-emerald-950">0%</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">ความครบถ้วน</div>
+              <div id="mYearLabel" class="text-lg font-extrabold text-slate-900">ปีงบฯ 2570</div>
+              <div class="text-[11px] text-slate-500">อัปเดตแบบเรียลไทม์จากระบบหลังบ้าน</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. COMMAND SEARCH + FILTERS + MOIT READINESS STRIP + VIEW SWITCHER
+       ======================================================================== -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 mt-6 relative z-20 space-y-4">
+    <!-- Historical Fiscal Year Banner (shown automatically on older years) -->
+    <div id="historicalBanner" class="hidden rounded-2xl bg-sky-50 border border-sky-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-sky-900">
+        <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="historicalText">ขณะนี้ท่านกำลังดูข้อมูลย้อนหลัง</span>
+      </div>
+      <button id="backLatestYearBtn" onclick="goLatestYear()" class="px-3.5 py-1.5 rounded-xl btn-3d-teal text-white text-xs font-bold">
+        กลับไปปีงบประมาณล่าสุด →
+      </button>
+    </div>
+
+    <div class="panel-3d rounded-3xl p-4 sm:p-5 space-y-4">
+      <!-- Row 1: Search + Department Filter + Status Filter + View Switcher + Expand -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[220px]">
+          <input id="smartSearch" type="text"
+                 placeholder="ค้นหา MOIT, ตัวชี้วัด, ชื่อเอกสารหลักฐาน หรือกลุ่มงาน... (กด /)"
+                 class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-2xl pl-4 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition" />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 border border-slate-200 px-1.5 py-0.5 rounded-md">/</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Department Filter Dropdown (from Kamalasai ITA) -->
+          <select id="depFilter" onchange="setDepFilter(this.value)"
+                  class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:bg-white focus:outline-none max-w-[200px]">
+            <option value="">ทุกกลุ่มงาน</option>
+          </select>
+
+          <!-- Status Filter -->
+          <div class="inline-flex bg-slate-100 border border-slate-200/80 p-1 rounded-xl text-xs font-bold">
+            <button onclick="setStatusFilter('all')"       id="sf-all"       class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">ทั้งหมด</button>
+            <button onclick="setStatusFilter('published')" id="sf-published" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-emerald-700">เผยแพร่แล้ว</button>
+            <button onclick="setStatusFilter('pending')"   id="sf-pending"   class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-amber-700">รอเอกสาร</button>
+          </div>
+
+          <!-- Accordion / Table View Switcher (from Kamalasai ITA) -->
+          <div class="inline-flex bg-slate-100 border border-slate-200/80 p-1 rounded-xl text-xs font-bold">
+            <button onclick="setDisplayMode('accordion')" id="dm-accordion" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white shadow-sm">รายหมวด</button>
+            <button onclick="setDisplayMode('table')"     id="dm-table"     class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-emerald-800">ตาราง</button>
+          </div>
+
+          <button id="expandAllBtn" onclick="toggleExpandAll()"
+                  class="px-4 py-2 rounded-xl btn-3d-teal text-white text-xs font-bold">
+            กางทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Clean Horizontal KPI Pillar Pills -->
+      <div id="kpiPills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Row 3: MOIT Readiness Quick-Jump Strip (MOIT 1–22) -->
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-extrabold text-emerald-950 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            ทางลัดตรวจสอบความครบถ้วนรายหมวด MOIT (คลิกเพื่อกระโดดไปยังหมวดทันที)
+          </span>
+          <div class="flex items-center gap-2 text-[11px] font-bold">
+            <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>มีเอกสารแล้ว</span>
+            <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-400"></span>อยู่ระหว่างดำเนินการ</span>
+          </div>
+        </div>
+        <div id="readinessStrip" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Recent Updates Strip (6 Latest Published Documents) -->
+    <div id="recentDocsWrapper" class="panel-3d rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h2 class="text-sm font-extrabold text-emerald-950">เอกสารที่มีการอัปเดตล่าสุด</h2>
+        </div>
+        <button onclick="toggleRecentDocs()" id="toggleRecentBtn" class="text-xs font-bold text-slate-500 hover:text-emerald-700">ซ่อนรายการ</button>
+      </div>
+      <div id="recentDocsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. MAIN CONTENT AREA (Explorer View / Analytics View)
+       ======================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- VIEW 1: Clean Spacious MOIT Explorer -->
+    <section id="view-explorer" class="space-y-8">
+      <div id="portalTree" class="space-y-8">
+        <div class="py-16 text-center text-sm text-slate-400">กำลังโหลดข้อมูล ITA...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Executive Analytics Breakdown (3 Interactive Chart.js Charts + KPI Bars) -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 min-card rounded-3xl p-5 space-y-3">
+          <h3 class="font-extrabold text-sm text-emerald-950">จำนวนเอกสารแยกตามตัวชี้วัด (KPI)</h3>
+          <div class="h-60"><canvas id="chartKpiBar"></canvas></div>
+        </div>
+        <div class="lg:col-span-4 min-card rounded-3xl p-5 space-y-3">
+          <h3 class="font-extrabold text-sm text-emerald-950">เปรียบเทียบการเผยแพร่รายปีงบประมาณ</h3>
+          <div class="h-60"><canvas id="chartYearTrend"></canvas></div>
+        </div>
+        <div class="lg:col-span-3 min-card rounded-3xl p-5 space-y-3">
+          <h3 class="font-extrabold text-sm text-emerald-950">สัดส่วนสถานะเอกสาร</h3>
+          <div class="h-60 flex items-center justify-center"><canvas id="chartStatusDoughnut"></canvas></div>
+        </div>
+      </div>
+
+      <div class="min-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">Executive Analytics</div>
+          <h2 class="text-xl font-extrabold text-emerald-950 mt-0.5">สรุปความคืบหน้าแยกตามหมวดตัวชี้วัด (KPI 1–9)</h2>
+        </div>
+        <div id="analyticsBars" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-[#eef4f1] border-t border-emerald-200/70 py-5 mt-8 text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <span id="footerOrg" class="font-semibold text-emerald-900">โรงพยาบาลพยัคฆภูมิพิสัย • ระบบเปิดเผยข้อมูลสาธารณะ ITA</span>
+      <div class="flex items-center gap-4">
+        <a id="footerWebsite" href="https://web.pykh.go.th/" target="_blank" rel="noreferrer" class="font-bold text-emerald-800 hover:underline">
+          เว็บไซต์โรงพยาบาล ↗
+        </a>
+        <span>Powered by Node.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Guide Modal -->
+  <div id="guideModal" onclick="openGuide(false)" class="fixed inset-0 z-50 bg-emerald-950/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-emerald-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
+        <h3 class="font-extrabold text-lg text-emerald-950">คู่มือการใช้งานระบบ ITA</h3>
+        <button onclick="openGuide(false)" class="text-slate-400 hover:text-emerald-800 font-bold">✕</button>
+      </div>
+      <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+        <li><strong>สลับปีงบประมาณ</strong> ได้ทันทีบนแถบ Hero ด้านบน (พ.ศ. 2570 และ 2569)</li>
+        <li><strong>ค้นหาหรือกรอง</strong> ด้วยช่องค้นหาด้านบน (กด <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-xs">/</kbd>), ตัวกรองสถานะ <em>เผยแพร่แล้ว/รอเอกสาร</em> หรือคลิกเลือกหมวด KPI</li>
+        <li><strong>เปิดดูเอกสาร</strong> คลิกที่หัวข้อ MOIT เพื่อดูรายการย่อย และกดปุ่ม <em>เปิดเอกสาร</em> สีเขียว</li>
+        <li><strong>สำหรับเจ้าหน้าที่</strong> กด <em>เข้าสู่ระบบเจ้าหน้าที่</em> มุมขวาบนเพื่ออัปโหลด PDF หรือแนบลิงก์หลักฐาน</li>
+      </ol>
+      <div class="pt-2 text-right">
+        <button onclick="openGuide(false)" class="px-5 py-2 rounded-xl btn-3d-teal text-white text-xs font-bold">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/portal.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ita-renovated-frontend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Renovated Minimal Executive ITA Frontend Server (Node.js + Express Proxy)",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "http-proxy-middleware": "^3.0.3"
+  }
+}
+

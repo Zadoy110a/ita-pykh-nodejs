@@ -1,0 +1,44 @@
+# ==============================================================================
+# ITA Kamalasai Hospital - Apache WAF & Code/Data Leak Prevention
+# ==============================================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# Block direct HTTP access to sensitive system directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect internal PHP core, components, database dumps, logs, backups
+    RewriteRule ^(core|components|database|storage|backupfiles|\.git|\.vscode)(/|$) - [F,L,NC]
+
+    # Block backup archives, SQL dumps, lockfiles, and legacy copy credentials
+    RewriteRule (^|/)db_connect(\s|%20)copy\.php$ - [F,L,NC]
+    RewriteRule \.(sql|tar|gz|tgz|zip|bak|old|orig|env|log|ini|lock|md|scss|sh)$ - [F,L,NC]
+    RewriteRule ^(package\.json|gulpfile\.js|LICENSE)$ - [F,L,NC]
+
+    # Block common SQLi / Traversal / RCE probes at Apache layer
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.\\|%2e%2e|union.*select|information_schema|base64_encode|php://|<script) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# Fallback protection for dotfiles and sensitive extensions (Apache 2.4+)
+<FilesMatch "(^\.|db_connect copy\.php|\.(sql|gz|tar|bak|env|log|ini|lock|scss)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+

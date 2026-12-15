@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบเจ้าหน้าที่ ITA — โรงพยาบาลพยัคฆภูมิพิสัย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles/theme.css" />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#e2ece8] via-[#ebf1ef] to-[#d8e3df] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+
+  <!-- Soft Calm Ambient Glows -->
+  <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-slate-400/20 blur-3xl"></div>
+
+  <!-- ========================================================================
+       BALANCED 60-30-10 SPLIT-SCREEN LOGIN CARD
+       ======================================================================== -->
+  <div class="animate-card-enter relative z-10 w-full max-w-5xl bg-[#f8faf9] rounded-[30px] shadow-[0_26px_65px_-18px_rgba(6,78,59,0.22),0_4px_14px_rgba(15,23,42,0.06)] border border-white/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- LEFT: Hospital Building Visual Showcase (7 cols) -->
+    <div class="lg:col-span-7 relative min-h-[260px] lg:min-h-[590px] overflow-hidden bg-emerald-950">
+      <img src="/images/hospital-building.jpg"
+           alt="โรงพยาบาลพยัคฆภูมิพิสัย"
+           class="w-full h-full object-cover object-[78%_center] brightness-[0.96] transition-transform duration-700 hover:scale-[1.02]" />
+
+      <!-- Bottom vignette for readable caption -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-emerald-950/85 via-emerald-950/35 to-transparent"></div>
+
+      <!-- Top-Left Badge -->
+      <div class="absolute top-5 left-5 inline-flex items-center gap-2 bg-white/90 backdrop-blur-md border border-white px-3.5 py-1.5 rounded-full shadow-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span class="text-xs font-extrabold text-emerald-950 tracking-wide">
+          โรงพยาบาลพยัคฆภูมิพิสัย • ITA Portal
+        </span>
+      </div>
+
+      <!-- Bottom Vision Card -->
+      <div class="absolute inset-x-5 bottom-5 bg-emerald-950/55 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 text-white shadow-lg">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">
+          Public Integrity & Transparency Assessment
+        </div>
+        <h2 class="text-base sm:text-xl font-extrabold leading-snug mt-1">
+          “โรงพยาบาลชั้นนำ บริการล้ำเลิศ ครบวงจร บุคลากรมีความสุข”
+        </h2>
+        <p class="text-xs text-emerald-100/90 mt-1">
+          ระบบบริหารจัดการเอกสารหลักฐานและเปิดเผยข้อมูลสาธารณะ (MOIT 1–22)
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: Balanced Emerald Header + Soft Pearl-Gray Form Body (5 cols) -->
+    <div class="lg:col-span-5 flex flex-col bg-[#f8faf9]">
+
+      <!-- Top Emerald Header Strip (Balanced Brand Accent + Subtle Shimmer) -->
+      <div class="hospital-emerald-bg relative overflow-hidden px-7 py-6 text-white space-y-3">
+        <div class="hero-shimmer"></div>
+        <div class="inline-flex items-center gap-3 bg-white px-4 py-2 rounded-2xl shadow-md">
+          <img src="/org-logo.svg" alt="Org" class="h-10 w-auto" />
+          <div class="w-px h-7 bg-slate-300"></div>
+          <img src="/ita-logo.svg" alt="ITA" class="h-10 w-auto" />
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight">เข้าสู่ระบบเจ้าหน้าที่</h1>
+          <p class="text-xs text-emerald-100/90 mt-0.5">
+            จัดการเอกสารและตัวชี้วัด ITA • รองรับสิทธิ์ 4 ระดับ (RBAC)
+          </p>
+        </div>
+      </div>
+
+      <!-- Clean Readable Pearl-Gray Form Body -->
+      <div class="flex-1 p-7 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div id="errBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl p-3"></div>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                ชื่อผู้ใช้งาน (Username)
+              </label>
+              <input id="username" required value="admin"
+                     class="w-full bg-white border border-slate-300/90 focus:border-emerald-600 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                รหัสผ่าน (Password)
+              </label>
+              <div class="relative">
+                <input id="password" type="password" required value="Admin@2026"
+                       class="w-full bg-white border border-slate-300/90 focus:border-emerald-600 rounded-xl pl-4 pr-16 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition" />
+                <button type="button" onclick="togglePassword()" id="togglePwBtn"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-emerald-700 px-2 py-1 rounded-lg transition">
+                  แสดง
+                </button>
+              </div>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 rounded-xl btn-3d text-white font-extrabold text-sm tracking-wide">
+              เข้าสู่ระบบจัดการ ITA
+            </button>
+          </form>
+
+          <!-- Balanced Gray-Mint Quick-Fill RBAC Box -->
+          <div class="bg-[#edf3f0] border border-slate-200/90 rounded-2xl p-3.5 space-y-2">
+            <div class="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+              <span>บัญชีทดสอบระบบ (คลิกเลือกได้เลย)</span>
+              <span class="text-emerald-700">4 ระดับสิทธิ์</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <button type="button" onclick="fill('admin','Admin@2026')"
+                      class="btn-3d-soft rounded-xl py-2 px-2.5 font-bold text-slate-700 hover:text-emerald-900">
+                admin • Super
+              </button>
+              <button type="button" onclick="fill('committee','Committee@2026')"
+                      class="btn-3d-soft rounded-xl py-2 px-2.5 font-bold text-slate-700 hover:text-emerald-900">
+                committee • กรรมการ
+              </button>
+              <button type="button" onclick="fill('uploader','Uploader@2026')"
+                      class="btn-3d-soft rounded-xl py-2 px-2.5 font-bold text-slate-700 hover:text-emerald-900">
+                uploader • กลุ่มงาน
+              </button>
+              <button type="button" onclick="fill('auditor','Auditor@2026')"
+                      class="btn-3d-soft rounded-xl py-2 px-2.5 font-bold text-slate-700 hover:text-emerald-900">
+                auditor • ตรวจสอบ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-1">
+          <a href="/" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-emerald-700 transition">
+            ← กลับหน้าเผยแพร่ข้อมูลสาธารณะ
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function fill(u, p) {
+      document.getElementById("username").value = u;
+      document.getElementById("password").value = p;
+    }
+
+    function togglePassword() {
+      const input = document.getElementById("password");
+      const btn   = document.getElementById("togglePwBtn");
+      const show  = input.type === "password";
+      input.type  = show ? "text" : "password";
+      btn.textContent = show ? "ซ่อน" : "แสดง";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("errBox");
+      errBox.classList.add("hidden");
+
+      const res = await fetch("/api/auth/login", {
+        method  : "POST",
+        headers : { "Content-Type": "application/json" },
+        body    : JSON.stringify({
+          username : document.getElementById("username").value,
+          password : document.getElementById("password").value,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        errBox.textContent = data.message || "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      window.location.href = "/admin";
+    });
+  </script>
+</body>
+</html>

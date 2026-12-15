@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Organization Emblem">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="48%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="28%" cy="20%" r="68%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="shieldRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="48%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shieldShadow" x="-18%" y="-14%" width="136%" height="138%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.36"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="496" height="496" rx="44" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="496" height="496" rx="44" fill="url(#topGlow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="32" fill="none" stroke="url(#rimGrad)" stroke-width="3"/>
+
+  <g filter="url(#shieldShadow)">
+    <path d="M256,88 L386,136 C392,138 396,144 396,151 V252 C396,340 338,400 261,423 C258,424 254,424 251,423 C174,400 116,340 116,252 V151 C116,144 120,138 126,136 Z" fill="url(#shieldLeft)"/>
+    <path d="M256,88 L386,136 C392,138 396,144 396,151 V252 C396,340 338,400 261,423 C259,423.5 257.5,423.8 256,423.8 Z" fill="url(#shieldRight)"/>
+    <path d="M256,112 L370,154 V250 C370,324 321,377 256,399 C191,377 142,324 142,250 V154 Z" fill="none" stroke="#1d4ed8" stroke-opacity="0.14" stroke-width="4"/>
+  </g>
+
+  <path d="M192,256 L236,300 L326,204" fill="none" stroke="url(#checkGrad)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

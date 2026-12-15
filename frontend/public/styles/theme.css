@@ -1,0 +1,467 @@
+/**
+ * ============================================================================
+ *  FILE    : frontend/public/styles/theme.css
+ *  PALETTE : Hospital Emerald Green (#022c22 -> #064e3b -> #047857 -> #10b981)
+ *            + Pure White (#ffffff) + Architectural Cool Gray (#f1f5f9 / #64748b)
+ *  STYLE   : Executive 3D Minimal Healthcare — zero purple, zero black
+ * ============================================================================
+ */
+
+:root {
+  --bg-canvas     : #f1f5f9;
+  --surface-white : #ffffff;
+  --gray-100      : #f1f5f9;
+  --gray-200      : #e2e8f0;
+  --gray-500      : #64748b;
+  --gray-800      : #1e293b;
+  --hosp-950      : #022c22;
+  --hosp-900      : #064e3b;
+  --hosp-700      : #047857;
+  --hosp-500      : #10b981;
+  --border-subtle : rgba(148, 163, 184, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Sarabun", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #e4eeea 0%, #eaf1ef 55%, #e2ebe8 100%);
+  color: var(--gray-800);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3D Subtle Levitation for Hero Progress Card */
+@keyframes float3d {
+  0%, 100% {
+    transform: perspective(1100px) translateY(0px) rotateX(1deg) rotateY(-1.5deg);
+  }
+  50% {
+    transform: perspective(1100px) translateY(-7px) rotateX(-0.8deg) rotateY(1.5deg);
+  }
+}
+
+@keyframes heroSweep {
+  0% {
+    transform: translateX(-70%) rotate(-14deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(140%) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.hero-shimmer {
+  position: absolute;
+  inset: -40% -20%;
+  width: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 243, 208, 0.06) 30%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(167, 243, 208, 0.06) 70%,
+    transparent 100%
+  );
+  filter: blur(24px);
+  animation: heroSweep 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Signature Hospital Emerald Gradient */
+.hospital-emerald-bg {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+    linear-gradient(155deg, #022c22 0%, #064e3b 42%, #047857 78%, #059669 100%);
+}
+
+.hospital-bar-gradient {
+  background: linear-gradient(95deg, #022c22 0%, #065f46 50%, #047857 82%, #059669 100%);
+  box-shadow:
+    0 8px 18px -5px rgba(4, 120, 87, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Harmonious Emerald -> Teal -> Warm Gold Accent Bar */
+.accent-gradient {
+  background: linear-gradient(90deg, #047857 0%, #10b981 55%, #f59e0b 100%);
+}
+
+/* 3D Elevated White-Gray Card */
+.min-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 12px 28px -10px rgba(6, 78, 59, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: perspective(1000px) translateZ(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.min-card:hover {
+  transform: perspective(1000px) translateY(-3px) rotateX(1deg);
+  border-color: rgba(16, 185, 129, 0.42);
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.06),
+    0 22px 40px -14px rgba(5, 150, 105, 0.2),
+    inset 0 1px 0 #ffffff;
+}
+
+/* 3D Non-Tilting Container */
+.panel-3d {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 16px 34px -12px rgba(6, 78, 59, 0.14),
+    inset 0 1px 0 #ffffff;
+}
+
+/* 3D Glossy Tactile Emerald Button (with Light Sheen & Physical Press-Down) */
+@keyframes btnSheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-3d {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #10b981 0%, #059669 48%, #047857 100%);
+  box-shadow:
+    0 4px 0 #064e3b,
+    0 12px 24px -6px rgba(5, 150, 105, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-160%) skewX(-24deg);
+  pointer-events: none;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 6px 0 #064e3b,
+    0 16px 30px -6px rgba(5, 150, 105, 0.58),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-3d:hover::after {
+  animation: btnSheen 0.72s ease forwards;
+}
+
+.btn-3d:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    0 1.5px 0 #064e3b,
+    0 4px 10px -3px rgba(5, 150, 105, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* 3D Soft Clinical Sky-Blue Button (Crisp White-Blue + Razor-Sharp Dark Text) */
+.btn-3d-sky {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  color: #0f172a !important;
+  font-weight: 700;
+  border: 1.5px solid #93c5fd;
+  box-shadow:
+    0 2.5px 0 #93c5fd,
+    0 4px 10px -4px rgba(37, 99, 235, 0.14),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-3d-sky::after,
+.btn-3d-teal::after,
+.btn-3d-amber::after,
+.btn-3d-rose::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-160%) skewX(-24deg);
+  pointer-events: none;
+}
+
+.btn-3d-sky:hover {
+  transform: translateY(-1.5px);
+  background: linear-gradient(180deg, #e8f5fe 0%, #d4edfc 100%);
+  border-color: #60a5fa;
+  color: #082f49 !important;
+  box-shadow:
+    0 4px 0 #60a5fa,
+    0 8px 16px -6px rgba(14, 165, 233, 0.24),
+    inset 0 1px 0 #ffffff;
+}
+
+.btn-3d-sky:hover::after,
+.btn-3d-teal:hover::after,
+.btn-3d-amber:hover::after,
+.btn-3d-rose:hover::after {
+  animation: btnSheen 0.72s ease forwards;
+}
+
+.btn-3d-sky:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #60a5fa,
+    0 2px 6px -2px rgba(14, 165, 233, 0.18);
+}
+
+/* 3D Deep Clinical Teal Button (Calm Muted Teal for Crisp White Text) */
+.btn-3d-teal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0d9488 0%, #0f766e 50%, #115e59 100%);
+  text-shadow: 0 1px 1px rgba(19, 78, 74, 0.35);
+  box-shadow:
+    0 4px 0 #134e4a,
+    0 10px 20px -6px rgba(15, 118, 110, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.32);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-teal:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 6px 0 #134e4a,
+    0 14px 24px -6px rgba(15, 118, 110, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-3d-teal:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    0 1.5px 0 #134e4a,
+    0 4px 10px -3px rgba(15, 118, 110, 0.36);
+}
+
+/* 3D Warm Amber-Gold Button (Rich Deep Amber for High-Contrast White Text) */
+.btn-3d-amber {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #d97706 0%, #b45309 52%, #92400e 100%);
+  text-shadow: 0 1px 1px rgba(69, 26, 3, 0.35);
+  box-shadow:
+    0 4px 0 #78350f,
+    0 10px 20px -6px rgba(180, 83, 9, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-amber:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 6px 0 #78350f,
+    0 14px 24px -6px rgba(180, 83, 9, 0.46),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42);
+}
+
+.btn-3d-amber:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    0 1.5px 0 #78350f,
+    0 4px 10px -3px rgba(180, 83, 9, 0.34);
+}
+
+/* 3D Soft Crimson-Rose Button (Sign Out / Destructive Actions) */
+.btn-3d-rose {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fb7185 0%, #e11d48 48%, #be123c 100%);
+  box-shadow:
+    0 3.5px 0 #881337,
+    0 10px 20px -6px rgba(225, 29, 72, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-rose:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 5px 0 #881337,
+    0 14px 24px -6px rgba(225, 29, 72, 0.5),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+}
+
+.btn-3d-rose:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1.5px 0 #881337,
+    0 4px 10px -3px rgba(225, 29, 72, 0.38);
+}
+
+/* Soft 3D Tactile Secondary Button (White-Gray Bevel + Emerald Hover) */
+.btn-3d-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    0 3px 0 #cbd5e1,
+    0 6px 14px -6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-3d-soft:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+  box-shadow:
+    0 4.5px 0 #6ee7b7,
+    0 10px 20px -6px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 #ffffff;
+}
+
+.btn-3d-soft:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #94a3b8,
+    0 2px 6px -2px rgba(15, 23, 42, 0.12);
+}
+
+/* Sleek Executive Satin Emerald Button (Refined 3D Elevation — Zero Chunky Lip) */
+.btn-3d-green-soft {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 1px solid rgba(4, 120, 87, 0.35);
+  box-shadow:
+    0 1px 2px rgba(6, 78, 59, 0.16),
+    0 5px 12px -4px rgba(5, 150, 105, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-green-soft:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 2px 4px rgba(6, 78, 59, 0.18),
+    0 10px 18px -5px rgba(5, 150, 105, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.btn-3d-green-soft:active {
+  transform: translateY(0.5px) scale(0.98);
+  box-shadow: 0 1px 3px rgba(6, 78, 59, 0.22);
+}
+
+/* Sleek Executive Satin Clinical Teal Button (Harmonious Companion to Emerald) */
+.btn-3d-teal-sleek {
+  background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
+  border: 1px solid rgba(17, 94, 89, 0.35);
+  box-shadow:
+    0 1px 2px rgba(19, 78, 74, 0.16),
+    0 5px 12px -4px rgba(15, 118, 110, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-teal-sleek:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 2px 4px rgba(19, 78, 74, 0.18),
+    0 10px 18px -5px rgba(15, 118, 110, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.btn-3d-teal-sleek:active {
+  transform: translateY(0.5px) scale(0.98);
+  box-shadow: 0 1px 3px rgba(19, 78, 74, 0.22);
+}
+
+/* Sleek Warm Golden-Yellow Button (Pure White Text with Crisp Edge Shadow) */
+.btn-3d-yellow-soft {
+  background: linear-gradient(180deg, #e8b020 0%, #d49a0c 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(92, 54, 0, 0.72), 0 0 1px rgba(92, 54, 0, 0.55);
+  border: 1px solid rgba(180, 120, 4, 0.45);
+  box-shadow:
+    0 1px 2px rgba(146, 94, 4, 0.16),
+    0 4px 10px -4px rgba(212, 154, 12, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d-yellow-soft:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 2px 4px rgba(161, 98, 7, 0.16),
+    0 8px 16px -5px rgba(234, 179, 8, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-3d-yellow-soft:active {
+  transform: translateY(0.5px) scale(0.98);
+  box-shadow: 0 1px 3px rgba(161, 98, 7, 0.2);
+}
+
+/* Active Rail Item on Admin Sidebar */
+.rail-active {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(167, 243, 208, 0.38);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
